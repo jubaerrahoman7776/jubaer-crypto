@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jubaer Crypto - Live Market & Insights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0b0e11;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #181a20;
+            border-bottom: 1px solid #2b3139;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f0b90b;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: #eaecef;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #f0b90b;
+        }
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: radial-gradient(circle at top, #1e2329 0%, #0b0e11 70%);
+        }
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 15px;
+        }
+        .hero span {
+            color: #f0b90b;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #848e9c;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #f0b90b;
+            color: #0b0e11;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #d8a609;
+        }
+        section {
+            padding: 60px 8%;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 32px;
+            color: #ffffff;
+        }
+        h2 span {
+            color: #f0b90b;
+        }
+        /* Live Chart Container */
+        .chart-container {
+            background-color: #181a20;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #2b3139;
+            height: 500px;
+        }
+        /* Contact Form Styles */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #181a20;
+            padding: 35px;
+            border-radius: 10px;
+            border: 1px solid #2b3139;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #eaecef;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #0b0e11;
+            border: 1px solid #2b3139;
+            border-radius: 5px;
+            color: #ffffff;
+            font-size: 15px;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f0b90b;
+        }
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+        .submit-btn {
+            width: 100%;
+        }
+        #form-status {
+            margin-top: 15px;
+            text-align: center;
+            color: #0ecb81;
+            font-weight: 500;
+            display: none;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #181a20;
+            color: #848e9c;
+            margin-top: 40px;
+            border-top: 1px solid #2b3139;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">JUBAER CRYPTO</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#live-chart">Live Chart</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Welcome to <span>Jubaer Crypto</span></h1>
+        <p>Track real-time cryptocurrency charts, analyze market trends, and connect with us for expert crypto insights.</p>
+        <a href="#live-chart" class="btn">View Live Chart</a>
+    </section>
+
+    <section id="live-chart">
+        <h2>Live <span>Crypto Chart</span></h2>
+        <div class="chart-container">
+            <!-- TradingView Widget BEGIN -->
+            <div class="tradingview-widget-container" style="height:100%;width:100%">
+                <div id="tradingview_chart" style="height:100%;width:100%"></div>
+                <script type="text/javascript" src="https://tradingview.com"></script>
+                <script type="text/javascript">
+                new TradingView.widget({
+                    "autosize": true,
+                    "symbol": "BINANCE:BTCUSDT",
+                    "interval": "D",
+                    "timezone": "Asia/Dhaka",
+                    "theme": "dark",
+                    "style": "1",
+                    "locale": "en",
+                    "enable_publishing": false,
+                    "allow_symbol_change": true,
+                    "container_id": "tradingview_chart"
+                });
+                </script>
+            </div>
+            <!-- TradingView Widget END -->
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact <span>Us</span></h2>
+        <div class="contact-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn submit-btn">Send Message</button>
+                <p id="form-status">Thank you! Your message has been sent.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Jubaer Crypto. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('form-status').style.display = 'block';
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
